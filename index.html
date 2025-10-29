@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>PuneNest - Swipe Your Next Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="logo-large">
+                <i class="fas fa-home"></i>
+                <span>PuneNest</span>
+            </div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="logo">
+            <i class="fas fa-home"></i>
+            PuneNest
+        </div>
+        <div class="top-actions">
+            <button class="icon-btn" onclick="app.openFilters()" aria-label="Filters">
+                <i class="fas fa-sliders-h"></i>
+            </button>
+            <button class="icon-btn" onclick="app.openProfile()" aria-label="Profile">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Card Container -->
+    <div class="card-container">
+        <div class="card-stack" id="cardStack">
+            <!-- Cards will be dynamically added here -->
+        </div>
+        
+        <div class="empty-state hidden" id="emptyState">
+            <i class="fas fa-check-circle"></i>
+            <h2>That's all for now!</h2>
+            <p>You've seen all available properties</p>
+            <button class="btn-reset" onclick="app.resetCards()">
+                <i class="fas fa-redo"></i> Show Again
+            </button>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn btn-nope" onclick="app.swipeLeft()" aria-label="Pass">
+            <i class="fas fa-times"></i>
+        </button>
+        <button class="action-btn btn-info" onclick="app.showInfo()" aria-label="Info">
+            <i class="fas fa-info"></i>
+        </button>
+        <button class="action-btn btn-like" onclick="app.swipeRight()" aria-label="Like">
+            <i class="fas fa-heart"></i>
+        </button>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Property Details</h2>
+                <button class="modal-close" onclick="app.closeModal('infoModal')" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Property details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters Modal -->
+    <div class="modal" id="filtersModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Filters</h2>
+                <button class="modal-close" onclick="app.closeModal('filtersModal')" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="filters-content">
+                <div class="filter-group">
+                    <label>Property Type</label>
+                    <div class="chip-group">
+                        <button class="chip active" data-type="all" onclick="app.selectType(this, 'all')">All</button>
+                        <button class="chip" data-type="apartment" onclick="app.selectType(this, 'apartment')">Apartment</button>
+                        <button class="chip" data-type="pg" onclick="app.selectType(this, 'pg')">PG</button>
+                        <button class="chip" data-type="shared" onclick="app.selectType(this, 'shared')">Shared</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label for="bhkFilter">BHK</label>
+                    <select id="bhkFilter">
+                        <option value="">All</option>
+                        <option value="1">1 BHK</option>
+                        <option value="2">2 BHK</option>
+                        <option value="3">3 BHK</option>
+                        <option value="4">4+ BHK</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="budgetFilter">Max Budget</label>
+                    <select id="budgetFilter">
+                        <option value="">Any</option>
+                        <option value="10000">Under ₹10,000</option>
+                        <option value="20000">Under ₹20,000</option>
+                        <option value="30000">Under ₹30,000</option>
+                        <option value="50000">Under ₹50,000</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="areaFilter">Area</label>
+                    <select id="areaFilter">
+                        <option value="">All Areas</option>
+                        <option value="Hinjewadi">Hinjewadi</option>
+                        <option value="Viman Nagar">Viman Nagar</option>
+                        <option value="Koregaon Park">Koregaon Park</option>
+                        <option value="Kothrud">Kothrud</option>
+                        <option value="Baner">Baner</option>
+                        <option value="Wakad">Wakad</option>
+                    </select>
+                </div>
+
+                <button class="apply-btn" onclick="app.applyFilters()">
+                    Apply Filters
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offline Notice -->
+    <div class="offline-notice hidden" id="offlineNotice">
+        <i class="fas fa-wifi"></i>
+        <span>You're offline. Some features may not work.</span>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
