@@ -1,0 +1,18 @@
+{
+  "name": "punenest",
+  "version": "1.0.0",
+  "description": "Tinder-style property rental app for Pune",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8000 -c-1",
+    "dev": "http-server -p 8000 -c-1 -o",
+    "build": "echo 'No build step needed for vanilla JS app'",
+    "deploy": "echo 'Ready for deployment to static hosting'"
+  },
+  "keywords": ["property", "rental", "pwa", "mobile"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
